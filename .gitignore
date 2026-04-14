@@ -3,6 +3,11 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+# Node / TypeScript build artefacts
+node_modules/
+**/out/
+*.vsix
+
 # User-specific files
 *.rsuser
 *.suo
