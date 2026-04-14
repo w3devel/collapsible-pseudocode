@@ -1,0 +1,55 @@
+{
+  "name": "collapsible-pseudocode",
+  "displayName": "Collapsible Pseudocode",
+  "description": "Shows a collapsible pseudocode outline for TypeScript files in the Explorer panel.",
+  "version": "0.1.0",
+  "publisher": "w3devel",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "collapsiblePseudocode.outlineView",
+          "name": "Pseudocode Outline",
+          "when": "editorLangId == typescript || editorLangId == typescriptreact"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "collapsiblePseudocode.refresh",
+        "title": "Refresh Pseudocode Outline",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "collapsiblePseudocode.refresh",
+          "when": "view == collapsiblePseudocode.outlineView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "dependencies": {
+    "@collapsible-pseudocode/core": "*"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
